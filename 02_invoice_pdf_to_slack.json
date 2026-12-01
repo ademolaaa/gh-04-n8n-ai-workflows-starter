@@ -1,0 +1,72 @@
+{
+  "name": "Invoice PDF Parser to Slack (Variant 02)",
+  "meta": {
+    "templateId": "02_invoice_pdf_to_slack",
+    "description": "Email Trigger -> Extract PDF -> Validate JSON -> Slack Alert",
+    "instanceId": "bethelmind-n8n-template"
+  },
+  "nodes": [
+    {
+      "id": "trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        120,
+        240
+      ],
+      "parameters": {
+        "path": "02_invoice_pdf_to_slack"
+      }
+    },
+    {
+      "id": "llm",
+      "name": "AI Processing Step",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        380,
+        240
+      ],
+      "parameters": {
+        "method": "POST"
+      }
+    },
+    {
+      "id": "output",
+      "name": "Deliver Result",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        640,
+        240
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Processing Step",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Processing Step": {
+      "main": [
+        [
+          {
+            "node": "Deliver Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
