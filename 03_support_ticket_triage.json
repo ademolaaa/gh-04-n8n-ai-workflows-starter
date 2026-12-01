@@ -1,0 +1,72 @@
+{
+  "name": "AI Customer Support Triage (Variant 03)",
+  "meta": {
+    "templateId": "03_support_ticket_triage",
+    "description": "Helpdesk Webhook -> Classify Urgency -> Draft Reply -> Escalate",
+    "instanceId": "bethelmind-n8n-template"
+  },
+  "nodes": [
+    {
+      "id": "trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        120,
+        240
+      ],
+      "parameters": {
+        "path": "03_support_ticket_triage"
+      }
+    },
+    {
+      "id": "llm",
+      "name": "AI Processing Step",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        380,
+        240
+      ],
+      "parameters": {
+        "method": "POST"
+      }
+    },
+    {
+      "id": "output",
+      "name": "Deliver Result",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        640,
+        240
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Processing Step",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Processing Step": {
+      "main": [
+        [
+          {
+            "node": "Deliver Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
